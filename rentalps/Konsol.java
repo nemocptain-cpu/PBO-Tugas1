@@ -4,7 +4,7 @@ package rentalps;
 public class Konsol {
     protected String nama;
     protected int tarifPerJam;
-    protected boolean dipakai;
+    protected Pelanggan pemakai; // null berarti konsol kosong
     private static int jumlahKonsol = 0; // static: dihitung untuk semua object
 
     public Konsol() {
@@ -14,7 +14,7 @@ public class Konsol {
     public Konsol(String nama, int tarifPerJam) {
         this.nama = nama;
         this.tarifPerJam = tarifPerJam;
-        this.dipakai = false;
+        this.pemakai = null;
         jumlahKonsol++;
     }
 
@@ -22,20 +22,24 @@ public class Konsol {
         return nama;
     }
 
+    public Pelanggan getPemakai() {
+        return pemakai;
+    }
+
     public boolean isDipakai() {
-        return dipakai;
+        return pemakai != null;
     }
 
     public static int getJumlahKonsol() {
         return jumlahKonsol;
     }
 
-    public void mulai() {
-        dipakai = true;
+    public void mulai(Pelanggan pelanggan) {
+        this.pemakai = pelanggan;
     }
 
     public void selesai() {
-        dipakai = false;
+        this.pemakai = null;
     }
 
     public int hitungBiaya(int jam) {
@@ -43,7 +47,7 @@ public class Konsol {
     }
 
     public String info() {
-        String status = dipakai ? "DIPAKAI" : "kosong";
-        return String.format("%-8s | %-12s | %-7s", nama, "Rp" + tarifPerJam + "/jam", status);
+        String status = isDipakai() ? "dipakai " + pemakai.getNama() : "kosong";
+        return String.format("%-8s | %-12s | %-18s", nama, "Rp" + tarifPerJam + "/jam", status);
     }
 }

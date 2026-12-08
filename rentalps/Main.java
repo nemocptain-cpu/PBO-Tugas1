@@ -73,22 +73,47 @@ public class Main {
                     rental.tampilPelanggan();
                     break;
                 case 4:
-                    rental.tampilKonsol();
+                    if (rental.jumlahDipakai() == Konsol.getJumlahKonsol()) {
+                        System.out.println("Semua konsol sedang dipakai.");
+                        break;
+                    }
+                    System.out.println("Konsol yang kosong:");
+                    rental.tampilKonsol(false);
                     System.out.println();
                     Konsol k = rental.cari(bacaAngka(input, "Nomor konsol     : "));
-                    Pelanggan p = rental.cariPelanggan(bacaAngka(input, "ID pelanggan     : "));
-                    int jam = bacaAngka(input, "Lama main (jam)  : ");
-                    if (k == null || p == null) {
-                        System.out.println("\nKonsol atau pelanggan tidak ditemukan.");
-                    } else {
-                        rental.sewa(k, p, jam);
+                    if (k == null) {
+                        System.out.println("\nNomor konsol tidak ada.");
+                        break;
                     }
+                    if (k.isDipakai()) {
+                        System.out.println("\n" + k.getNama() + " sedang dipakai " + k.getPemakai().getNama() + ".");
+                        break;
+                    }
+
+                    System.out.println("\nDaftar pelanggan:");
+                    rental.tampilPelanggan();
+                    System.out.println();
+                    Pelanggan p = rental.cariPelanggan(bacaAngka(input, "ID pelanggan     : "));
+                    if (p == null) {
+                        System.out.println("\nID pelanggan tidak ada.");
+                        break;
+                    }
+
+                    int jam = bacaAngka(input, "Lama main (jam)  : ");
+                    rental.sewa(k, p, jam);
                     break;
                 case 5:
-                    System.out.print("Nama konsol (contoh PS4-01): ");
-                    Konsol selesai = rental.cari(input.nextLine());
+                    if (rental.jumlahDipakai() == 0) {
+                        System.out.println("Tidak ada konsol yang sedang dipakai.");
+                        break;
+                    }
+                    System.out.println("Konsol yang sedang dipakai:");
+                    rental.tampilKonsol(true);
+                    System.out.println();
+                    Konsol selesai = rental.cari(bacaAngka(input, "Nomor konsol     : "));
+                    System.out.println();
                     if (selesai == null) {
-                        System.out.println("Konsol tidak ditemukan.");
+                        System.out.println("Nomor konsol tidak ada.");
                     } else {
                         rental.selesaiMain(selesai);
                     }

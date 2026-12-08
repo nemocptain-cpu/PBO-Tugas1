@@ -15,10 +15,31 @@ public class RentalPS {
         daftarPelanggan.add(p);
     }
 
+    // Method overloading: tampilkan semua konsol
     public void tampilKonsol() {
         for (int i = 0; i < daftarKonsol.size(); i++) {
             System.out.println((i + 1) + ". " + daftarKonsol.get(i).info());
         }
+    }
+
+    // Method overloading: tampilkan konsol yang kosong saja atau yang dipakai saja
+    public void tampilKonsol(boolean dipakai) {
+        for (int i = 0; i < daftarKonsol.size(); i++) {
+            Konsol k = daftarKonsol.get(i);
+            if (k.isDipakai() == dipakai) {
+                System.out.println((i + 1) + ". " + k.info());
+            }
+        }
+    }
+
+    public int jumlahDipakai() {
+        int jumlah = 0;
+        for (Konsol k : daftarKonsol) {
+            if (k.isDipakai()) {
+                jumlah++;
+            }
+        }
+        return jumlah;
     }
 
     public void tampilPelanggan() {
@@ -31,20 +52,9 @@ public class RentalPS {
         }
     }
 
-    // Method overloading: cari konsol berdasarkan nomor
     public Konsol cari(int nomor) {
         if (nomor >= 1 && nomor <= daftarKonsol.size()) {
             return daftarKonsol.get(nomor - 1);
-        }
-        return null;
-    }
-
-    // Method overloading: cari konsol berdasarkan nama
-    public Konsol cari(String nama) {
-        for (Konsol k : daftarKonsol) {
-            if (k.getNama().equalsIgnoreCase(nama)) {
-                return k;
-            }
         }
         return null;
     }
@@ -80,7 +90,7 @@ public class RentalPS {
         int diskon = hitungDiskon(total, pelanggan.isMember());
         int bayar = total - diskon;
 
-        konsol.mulai();
+        konsol.mulai(pelanggan);
         pelanggan.tambahJam(jam);
         pendapatan += bayar;
 
@@ -97,10 +107,11 @@ public class RentalPS {
 
     public void selesaiMain(Konsol konsol) {
         if (konsol.isDipakai()) {
+            String nama = konsol.getPemakai().getNama();
             konsol.selesai();
-            System.out.println(konsol.getNama() + " sekarang kosong.");
+            System.out.println(nama + " selesai main di " + konsol.getNama() + ". Konsol sekarang kosong.");
         } else {
-            System.out.println(konsol.getNama() + " memang sedang kosong.");
+            System.out.println(konsol.getNama() + " tidak sedang dipakai.");
         }
     }
 
