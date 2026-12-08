@@ -84,12 +84,15 @@ public class RentalPS {
         pelanggan.tambahJam(jam);
         pendapatan += bayar;
 
-        System.out.println("--- STRUK ---");
+        System.out.println();
+        System.out.println("=========== STRUK ===========");
         System.out.println("Pelanggan : " + pelanggan.getNama());
         System.out.println("Konsol    : " + konsol.getNama() + " (" + jam + " jam)");
+        System.out.println("-----------------------------");
         System.out.println("Biaya     : Rp" + total);
         System.out.println("Diskon    : Rp" + diskon);
         System.out.println("Bayar     : Rp" + bayar);
+        System.out.println("=============================");
     }
 
     public void selesaiMain(Konsol konsol) {

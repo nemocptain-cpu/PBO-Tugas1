@@ -3,6 +3,25 @@ package rentalps;
 import java.util.Scanner;
 
 public class Main {
+
+    // Membersihkan layar terminal supaya tampilan menu rapi
+    static void bersihkanLayar() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
+    // Membaca input angka, kalau yang diketik bukan angka diminta ulang
+    static int bacaAngka(Scanner input, String label) {
+        System.out.print(label);
+        while (!input.hasNextInt()) {
+            input.next();
+            System.out.print("Harus angka, ulangi: ");
+        }
+        int angka = input.nextInt();
+        input.nextLine();
+        return angka;
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         RentalPS rental = new RentalPS();
@@ -16,27 +35,30 @@ public class Main {
 
         int pilihan;
         do {
-            System.out.println("\n=== RENTAL PLAYSTATION ===");
-            System.out.println("1. Lihat daftar konsol");
-            System.out.println("2. Daftar pelanggan baru");
-            System.out.println("3. Lihat pelanggan");
-            System.out.println("4. Sewa konsol");
-            System.out.println("5. Selesai main");
-            System.out.println("6. Total pendapatan");
-            System.out.println("0. Keluar");
-            System.out.print("Pilih: ");
-            pilihan = input.nextInt();
-            input.nextLine();
+            bersihkanLayar();
+            System.out.println("==============================");
+            System.out.println("       RENTAL PLAYSTATION     ");
+            System.out.println("==============================");
+            System.out.println(" 1. Lihat daftar konsol");
+            System.out.println(" 2. Daftar pelanggan baru");
+            System.out.println(" 3. Lihat pelanggan");
+            System.out.println(" 4. Sewa konsol");
+            System.out.println(" 5. Selesai main");
+            System.out.println(" 6. Total pendapatan");
+            System.out.println(" 0. Keluar");
+            System.out.println("------------------------------");
+            pilihan = bacaAngka(input, "Pilih: ");
+            System.out.println();
 
             switch (pilihan) {
                 case 1:
                     rental.tampilKonsol();
-                    System.out.println("Jumlah konsol: " + Konsol.getJumlahKonsol());
+                    System.out.println("\nJumlah konsol: " + Konsol.getJumlahKonsol());
                     break;
                 case 2:
-                    System.out.print("Nama: ");
+                    System.out.print("Nama          : ");
                     String nama = input.nextLine();
-                    System.out.print("Member? (y/n): ");
+                    System.out.print("Member? (y/n) : ");
                     String jawab = input.nextLine();
                     Pelanggan baru;
                     if (jawab.equalsIgnoreCase("y")) {
@@ -45,21 +67,19 @@ public class Main {
                         baru = new Pelanggan(nama);
                     }
                     rental.tambahPelanggan(baru);
-                    System.out.println("Terdaftar dengan ID " + baru.getId());
+                    System.out.println("\nTerdaftar dengan ID " + baru.getId());
                     break;
                 case 3:
                     rental.tampilPelanggan();
                     break;
                 case 4:
                     rental.tampilKonsol();
-                    System.out.print("Nomor konsol: ");
-                    Konsol k = rental.cari(input.nextInt());
-                    System.out.print("ID pelanggan: ");
-                    Pelanggan p = rental.cariPelanggan(input.nextInt());
-                    System.out.print("Lama main (jam): ");
-                    int jam = input.nextInt();
+                    System.out.println();
+                    Konsol k = rental.cari(bacaAngka(input, "Nomor konsol     : "));
+                    Pelanggan p = rental.cariPelanggan(bacaAngka(input, "ID pelanggan     : "));
+                    int jam = bacaAngka(input, "Lama main (jam)  : ");
                     if (k == null || p == null) {
-                        System.out.println("Konsol atau pelanggan tidak ditemukan.");
+                        System.out.println("\nKonsol atau pelanggan tidak ditemukan.");
                     } else {
                         rental.sewa(k, p, jam);
                     }
@@ -81,6 +101,11 @@ public class Main {
                     break;
                 default:
                     System.out.println("Pilihan tidak valid.");
+            }
+
+            if (pilihan != 0) {
+                System.out.print("\nTekan Enter untuk kembali ke menu...");
+                input.nextLine();
             }
         } while (pilihan != 0);
 
