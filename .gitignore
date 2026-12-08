@@ -1,2 +1,4 @@
 NASKAH_VIDEO.md
 *.class
+out/
+.vscode/

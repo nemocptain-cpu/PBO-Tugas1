@@ -44,6 +44,6 @@ public class Konsol {
 
     public String info() {
         String status = dipakai ? "DIPAKAI" : "kosong";
-        return nama + " | Rp" + tarifPerJam + "/jam | " + status;
+        return String.format("%-8s | %-12s | %-7s", nama, "Rp" + tarifPerJam + "/jam", status);
     }
 }
